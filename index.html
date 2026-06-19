@@ -1,1 +1,169 @@
-00
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple D&D Room</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #111;
+  color: white;
+  margin: 0;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* LEFT */
+.left {
+  width: 20%;
+  background: #222;
+  padding: 10px;
+}
+
+/* CENTER */
+.center {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.input {
+  display: flex;
+  padding: 10px;
+  background: #222;
+}
+
+input {
+  flex: 1;
+  padding: 8px;
+}
+
+button {
+  margin-left: 5px;
+  padding: 8px;
+}
+
+/* RIGHT */
+.right {
+  width: 20%;
+  background: #222;
+  padding: 10px;
+}
+
+.msg {
+  margin: 5px 0;
+  padding: 5px;
+  background: #333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT -->
+<div class="left">
+<h3>👥 Players</h3>
+<input id="nameInput" placeholder="Your name">
+<button onclick="setName()">Set Name</button>
+<div id="players"></div>
+</div>
+
+<!-- CENTER -->
+<div class="center">
+<div class="chat" id="chatBox"></div>
+
+<div class="input">
+<input id="msgInput" placeholder="message">
+<button onclick="sendMsg()">Send</button>
+</div>
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+<h3>🎲 Dice</h3>
+<button onclick="roll(20)">d20</button>
+<button onclick="roll(6)">d6</button>
+</div>
+
+</div>
+
+<script>
+
+// ===== DATA =====
+let messages = [];
+let players = [];
+let myName = "Player";
+
+// ===== NAME =====
+function setName() {
+  myName = document.getElementById("nameInput").value;
+  if (!players.includes(myName)) {
+    players.push(myName);
+  }
+  renderPlayers();
+}
+
+// ===== CHAT =====
+function sendMsg() {
+  let text = document.getElementById("msgInput").value;
+
+  messages.push({
+    name: myName,
+    text: text
+  });
+
+  document.getElementById("msgInput").value = "";
+  renderChat();
+}
+
+function renderChat() {
+  let box = document.getElementById("chatBox");
+  box.innerHTML = "";
+
+  messages.forEach(m => {
+    box.innerHTML += `
+      <div class="msg">
+        <b>${m.name}:</b> ${m.text}
+      </div>
+    `;
+  });
+}
+
+// ===== PLAYERS =====
+function renderPlayers() {
+  let box = document.getElementById("players");
+  box.innerHTML = "";
+
+  players.forEach(p => {
+    box.innerHTML += `<div>👤 ${p}</div>`;
+  });
+}
+
+// ===== DICE =====
+function roll(max) {
+  let result = Math.floor(Math.random() * max) + 1;
+
+  messages.push({
+    name: "🎲 Dice",
+    text: myName + " rolled d" + max + " = " + result
+  });
+
+  renderChat();
+}
+
+</script>
+
+</body>
+</html>
